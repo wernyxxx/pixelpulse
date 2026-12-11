@@ -5,7 +5,7 @@ import { Stire } from '../models/stire';
 @Service()
 export class StiriService {
   private readonly http = inject(HttpClient);
-  private readonly url = '/data/stiri.json';
+  private readonly url = '/api/stiri';
 
   readonly stiri = signal<Stire[]>([]);
   readonly seIncarca = signal(true);
@@ -14,13 +14,22 @@ export class StiriService {
   // primele 6 știri — pentru pagina de start
   readonly recente = computed(() => this.stiri().slice(0, 6));
 
-  // cele mai citite 5 știri — pentru secțiunea „Top”
-  readonly top = computed(() =>
-    [...this.stiri()].sort((a, b) => b.vizualizari - a.vizualizari).slice(0, 5),
-  );
+  readonly top = signal<Stire[]>([]);
+  readonly topSeIncarca = signal(true);
+  readonly topEroare = signal<string | null>(null);
 
   constructor() {
     this.incarca();
+    this.http.get<Stire[]>(this.url + '/top').subscribe({
+      next: lista => {
+        this.top.set(lista);
+        this.topSeIncarca.set(false);
+      },
+      error: () => {
+        this.topEroare.set('Nu am putut încărca topul știrilor.');
+        this.topSeIncarca.set(false);
+      },
+    });
   }
 
   private incarca(): void {

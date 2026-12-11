@@ -2,14 +2,22 @@
   <h2 id="newsletter-titlu">Nu pierde nicio noutate</h2>
   <p>Primești un rezumat săptămânal direct în inbox, fără reclame.</p>
 
-  @if (trimis()) {
-    <p class="newsletter__succes">Mulțumim! Te-ai abonat cu {{ email() }}.</p>
-  } @else {
+  <div role="status">
+    @if (emailAbonat()) {
+      <p class="newsletter__succes">Mulțumim! Te-ai abonat cu {{ emailAbonat() }}.</p>
+    }
+  </div>
+  @if (!emailAbonat()) {
     <form class="newsletter__form" (submit)="trimite($event)">
       <label for="email">Adresa de e-mail</label>
       <input type="email" id="email" name="email" placeholder="adresa@exemplu.ro"
-             [value]="email()" (input)="actualizeaza($event)" required>
-      <button class="buton buton--primar" type="submit" [disabled]="!valid()">Abonează-te</button>
+             [value]="email()" (input)="actualizeaza($event)" [disabled]="seTrimite()" required>
+      <button class="buton buton--primar" type="submit" [disabled]="!valid() || seTrimite()">
+        {{ seTrimite() ? 'Se trimite…' : 'Abonează-te' }}
+      </button>
     </form>
+    @if (eroare()) {
+      <p class="eroare" role="alert">{{ eroare() }}</p>
+    }
   }
 </section>
