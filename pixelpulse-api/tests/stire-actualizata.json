@@ -1,0 +1,8 @@
+{
+  "titlu": "Titlu modificat prin PUT",
+  "rezumat": "Rezumatul a fost înlocuit complet printr-o cerere PUT către backend.",
+  "categorie": "gaming",
+  "autor": "Student Laborator",
+  "data": "2026-11-08",
+  "minuteCitire": 5
+}

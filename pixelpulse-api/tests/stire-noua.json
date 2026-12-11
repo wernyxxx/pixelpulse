@@ -1,0 +1,8 @@
+{
+  "titlu": "Test din Postman: o știre nouă adăugată prin API",
+  "rezumat": "Aceasta este o știre de test, creată cu o cerere POST către backend-ul PHP.",
+  "categorie": "tech",
+  "autor": "Student Laborator",
+  "data": "2026-11-08",
+  "minuteCitire": 3
+}

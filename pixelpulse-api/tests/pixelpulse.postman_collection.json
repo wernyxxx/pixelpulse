@@ -1,0 +1,314 @@
+{
+  "info": {
+    "name": "PixelPulse API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost/pixelpulse"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health (conexiune la baza de date)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Toate știrile",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/stiri",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "stiri"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filtrare după categorie",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/stiri?categorie=gaming",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "stiri"
+          ],
+          "query": [
+            {
+              "key": "categorie",
+              "value": "gaming"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Căutare în titlu",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/stiri?q=telefon",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "stiri"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "telefon"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Top 5 cele mai citite",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/stiri/top",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "stiri",
+            "top"
+          ]
+        }
+      }
+    },
+    {
+      "name": "O știre după id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/stiri/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "stiri",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Știre inexistentă (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/stiri/9999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "stiri",
+            "9999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Adaugă știre (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/stiri",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "stiri"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titlu\": \"Test din Postman: o știre nouă adăugată prin API\",\n  \"rezumat\": \"Aceasta este o știre de test, creată cu o cerere POST către backend-ul PHP.\",\n  \"categorie\": \"tech\",\n  \"autor\": \"Student Laborator\",\n  \"data\": \"2026-11-08\",\n  \"minuteCitire\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.unset(\"stireId\");"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Știre creată\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"stireId\", pm.response.json().id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Adaugă știre invalidă (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/stiri",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "stiri"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titlu\": \"ab\",\n  \"rezumat\": \"scurt\",\n  \"categorie\": \"sport\",\n  \"autor\": \"\",\n  \"minuteCitire\": 500\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Modifică știrea creată (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/stiri/{{stireId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "stiri",
+            "{{stireId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titlu\": \"Titlu modificat prin PUT\",\n  \"rezumat\": \"Rezumatul a fost înlocuit complet printr-o cerere PUT către backend.\",\n  \"categorie\": \"gaming\",\n  \"autor\": \"Student Laborator\",\n  \"data\": \"2026-11-08\",\n  \"minuteCitire\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Folosește ID-ul salvat de cererea de creare."
+      }
+    },
+    {
+      "name": "Șterge știrea creată (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/stiri/{{stireId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "stiri",
+            "{{stireId}}"
+          ]
+        },
+        "description": "Folosește ID-ul salvat de cererea de creare."
+      }
+    },
+    {
+      "name": "Abonare newsletter (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/newsletter",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "newsletter"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"student@exemplu.ro\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
